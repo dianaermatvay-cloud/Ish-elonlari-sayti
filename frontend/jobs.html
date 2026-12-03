@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ishlar — IshHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="jobs">
+  <div class="app">
+    <aside id="sidebar" class="sidebar glass"></aside>
+    <main class="main">
+      <div id="topbar" class="topbar"></div>
+      <div>
+        <h1 class="page-title">Barcha ish e'lonlari</h1>
+        <p class="page-sub" id="count"></p>
+      </div>
+      <section class="filters glass">
+        <input id="fSearch" type="text" placeholder="Lavozim yoki kompaniya nomi">
+        <select id="fCity"><option value="">Barcha shaharlar</option></select>
+        <select id="fCat"><option value="">Barcha kategoriyalar</option></select>
+      </section>
+      <section class="job-grid wide" id="list"></section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const fSearch = document.getElementById("fSearch");
+    const fCity = document.getElementById("fCity");
+    const fCat = document.getElementById("fCat");
+    CITIES.forEach(c => fCity.add(new Option(c, c)));
+    CATEGORIES.filter(c => c.name !== "Barchasi").forEach(c => fCat.add(new Option(c.label, c.name)));
+    fSearch.value = param("search") || "";
+    fCity.value = param("city") || "";
+    fCat.value = param("category") || "";
+
+    async function load() {
+      const p = {};
+      if (fSearch.value.trim()) p.search = fSearch.value.trim();
+      if (fCity.value) p.city = fCity.value;
+      if (fCat.value) p.category = fCat.value;
+      const jobs = await Api.getJobs(p);
+      document.getElementById("count").textContent = jobs.length + " ta e'lon topildi";
+      document.getElementById("list").innerHTML = jobs.length
+        ? jobs.map(jobCard).join("")
+        : '<div class="empty glass" style="grid-column:1/-1">Hech narsa topilmadi. Boshqa so\'z bilan urinib ko\'ring.</div>';
+    }
+    [fSearch, fCity, fCat].forEach(el => el.addEventListener("input", load));
+    load();
+  </script>
+</body>
+</html>

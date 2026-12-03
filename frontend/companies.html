@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kompaniyalar — IshHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="companies">
+  <div class="app">
+    <aside id="sidebar" class="sidebar glass"></aside>
+    <main class="main">
+      <div id="topbar" class="topbar"></div>
+      <div>
+        <h1 class="page-title">Kompaniyalar</h1>
+        <p class="page-sub">Bizning hamkorlarimiz</p>
+      </div>
+      <section class="job-grid wide" id="list"></section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (async () => {
+      const jobs = await Api.getJobs();
+      const map = {};
+      jobs.forEach(j => {
+        map[j.company] = map[j.company] || { name: j.company, color: j.color, city: j.city, count: 0 };
+        map[j.company].count++;
+      });
+      document.getElementById("list").innerHTML = Object.values(map).map(c => `
+        <article class="job-card glass">
+          <div class="job-top">
+            <div class="logo-box" style="background:${esc(c.color || "#6a3df0")}">${esc(c.name.charAt(0))}</div>
+            <div><h3>${esc(c.name)}</h3><small>${esc(c.city)}</small></div>
+          </div>
+          <div class="job-bottom">
+            <span class="salary">${icon("briefcase", 15)} ${c.count} ta vakansiya</span>
+            <a class="more" href="jobs.html?search=${encodeURIComponent(c.name)}">Ko'rish ${icon("arrow", 14)}</a>
+          </div>
+        </article>`).join("");
+    })();
+  </script>
+</body>
+</html>

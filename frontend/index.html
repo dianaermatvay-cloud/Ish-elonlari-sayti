@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IshHub — Orzudingizdagi ishni toping</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div class="app">
+    <aside id="sidebar" class="sidebar glass"></aside>
+
+    <main class="main">
+      <div id="topbar" class="topbar"></div>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <span class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+            Yangi imkoniyatlar
+          </span>
+          <h1>Orzudingizdagi<br><em>ishni</em> toping!</h1>
+          <p>IshHub – bu sizning kasbiy rivojlanishingiz uchun eng yaxshi platforma. Minglab ishlar va kompaniyalar sizni kutmoqda! 🚀</p>
+          <div class="hero-actions">
+            <a href="jobs.html" class="btn btn-primary">Boshlash <span id="ic-arrow"></span></a>
+            <a href="about.html" class="btn btn-ghost">
+              <span class="circle" id="ic-play"></span> Biz haqimizda
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero rasmi (SVG) -->
+        <svg class="hero-art" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="ha1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d9ff"/><stop offset="1" stop-color="#c4b0fa"/></linearGradient>
+            <linearGradient id="ha2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d2070"/><stop offset="1" stop-color="#17123a"/></linearGradient>
+          </defs>
+          <ellipse cx="320" cy="170" rx="270" ry="165" fill="url(#ha1)" opacity=".7"/>
+          <ellipse cx="320" cy="330" rx="250" ry="38" fill="none" stroke="#a98bff" stroke-width="3" opacity=".6"/>
+          <ellipse cx="320" cy="338" rx="210" ry="26" fill="#d7c9fb"/>
+          <!-- minora -->
+          <path d="M115 40 L121 110 L121 320 L106 320 L108 110 Z" fill="#b9a6f1"/>
+          <circle cx="115" cy="48" r="9" fill="#b9a6f1"/>
+          <rect x="140" y="230" width="24" height="95" fill="#cabaf6"/><rect x="168" y="250" width="20" height="75" fill="#cabaf6"/>
+          <rect x="72" y="260" width="22" height="65" fill="#cabaf6"/>
+          <!-- portfel -->
+          <g transform="rotate(-8 215 80)">
+            <path d="M200 58 q0 -14 14 -14 h18 q14 0 14 14" fill="none" stroke="#2d2466" stroke-width="6"/>
+            <rect x="178" y="58" width="100" height="72" rx="14" fill="#3a2d86"/>
+            <rect x="178" y="88" width="100" height="6" fill="#241a52"/>
+            <rect x="221" y="84" width="14" height="14" rx="3" fill="#a98bff"/>
+          </g>
+          <!-- noutbuk -->
+          <path d="M215 60 L460 60 L492 262 L172 262 Z" fill="#d9d3ee"/>
+          <path d="M226 70 L450 70 L478 252 L190 252 Z" fill="url(#ha2)"/>
+          <path d="M318 130 L346 148 L318 166 Z" fill="#8b5cf6" stroke="#8b5cf6" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M310 142 L328 152 L310 162 Z" fill="#fff"/>
+          <text x="334" y="206" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" transform="rotate(-5 334 206)">IshHub</text>
+          <text x="334" y="224" text-anchor="middle" font-size="10" fill="#cfc4ff" transform="rotate(-5 334 224)">Top imkoniyatlar birdan!</text>
+          <path d="M160 266 L500 266 L530 296 L130 296 Z" fill="#cfc8e8"/>
+          <path d="M200 272 L460 272 L472 282 L190 282 Z" fill="#a69fc8"/>
+          <!-- statistika kartasi -->
+          <g transform="rotate(6 540 90)">
+            <rect x="500" y="40" width="90" height="76" rx="16" fill="#e4dafd" stroke="#fff" stroke-width="2"/>
+            <rect x="518" y="82" width="11" height="20" rx="2" fill="#6a3df0"/>
+            <rect x="535" y="68" width="11" height="34" rx="2" fill="#8b5cf6"/>
+            <rect x="552" y="56" width="11" height="46" rx="2" fill="#6a3df0"/>
+          </g>
+          <!-- CV kartasi -->
+          <g transform="rotate(6 505 225)">
+            <rect x="455" y="170" width="120" height="110" rx="12" fill="#faf8ff" stroke="#e1d9fb"/>
+            <circle cx="487" cy="203" r="15" fill="#2d2466"/><circle cx="487" cy="199" r="6" fill="#f3c9a8"/>
+            <text x="520" y="210" font-size="22" font-weight="800" font-style="italic" fill="#17123a">CV</text>
+            <rect x="470" y="233" width="86" height="7" rx="3.5" fill="#cbbaf7"/>
+            <rect x="470" y="248" width="66" height="7" rx="3.5" fill="#cbbaf7"/>
+            <rect x="470" y="263" width="76" height="7" rx="3.5" fill="#cbbaf7"/>
+          </g>
+          <!-- o'simlik -->
+          <rect x="545" y="300" width="42" height="52" rx="8" fill="#faf8ff"/>
+          <path d="M566 300 Q540 265 552 238 Q570 268 566 300 M566 300 Q592 270 586 244 Q562 270 566 300 M566 300 Q566 262 566 232" fill="#3f9b4e"/>
+          <g fill="#a98bff"><path d="M30 150 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" opacity=".7"/><path d="M560 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
+        </svg>
+      </section>
+
+      <!-- KATEGORIYALAR -->
+      <section class="cats glass" id="cats"></section>
+
+      <!-- MASHHUR E'LONLAR + NEGA ISHHUB -->
+      <section class="section-grid">
+        <div>
+          <div class="section-head">
+            <h2><span id="ic-flame"></span> Mashhur ish e'lonlari</h2>
+            <a href="jobs.html">Barchasini ko'rish <span id="ic-arrow2"></span></a>
+          </div>
+          <div class="job-grid" id="popularJobs"></div>
+        </div>
+
+        <aside class="why">
+          <h3><span id="ic-trophy"></span> Nega aynan IshHub?</h3>
+          <ul style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
+            <li><i id="ic-c1"></i> Ish joyini topish oson</li>
+            <li><i id="ic-c2"></i> Ishonchli kompaniyalar</li>
+            <li><i id="ic-c3"></i> Rivojlanish imkoniyati</li>
+            <li><i id="ic-c4"></i> Qulay platforma</li>
+          </ul>
+          <a href="jobs.html" class="btn">Hozir boshlang <span id="ic-arrow3"></span></a>
+        </aside>
+      </section>
+
+      <!-- STATISTIKA -->
+      <section class="stats">
+        <div class="stat"><span id="ic-users"></span><div><b>500+</b><small>Kompaniyalar</small></div></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span id="ic-brief"></span><div><b>10K+</b><small>Ish o'rinlari</small></div></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span id="ic-star"></span><div><b>98%</b><small>Mamnun mijozlar</small></div></div>
+        <div class="stat-sep"></div>
+        <div class="slogan">Kelajagingiz –<br>biz bilan!</div>
+        <div class="copy">© 2026 IshHub. Barcha huquqlar himoyalangan. <span id="ic-heart"></span></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Ikonkalarni joyiga qo'yish
+    const put = (id, name, size) => { document.getElementById(id).innerHTML = icon(name, size); };
+    put("ic-arrow", "arrow", 17);
+    put("ic-play", "play", 14);
+    put("ic-flame", "flame", 22);
+    put("ic-arrow2", "arrow", 15);
+    put("ic-trophy", "trophy", 20);
+    put("ic-arrow3", "arrow", 15);
+    ["ic-c1", "ic-c2", "ic-c3", "ic-c4"].forEach(id => {
+      const el = document.getElementById(id);
+      el.innerHTML = icon("check", 12);
+      el.style.color = "#fff";
+    });
+    put("ic-users", "users", 32);
+    put("ic-brief", "briefcase", 32);
+    put("ic-star", "star", 32);
+    put("ic-heart", "heart", 13);
+
+    initHome();
+  </script>
+</body>
+</html>

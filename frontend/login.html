@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish — IshHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+  <div class="app">
+    <aside id="sidebar" class="sidebar glass"></aside>
+    <main class="main">
+      <div id="topbar" class="topbar"></div>
+      <section class="form-card narrow glass">
+        <div class="tabs">
+          <button id="tabLogin" class="active">Kirish</button>
+          <button id="tabReg">Ro'yxatdan o'tish</button>
+        </div>
+        <form class="form" id="form">
+          <div class="field" id="nameField" style="display:none"><label>Ismingiz</label><input id="name" placeholder="Ali Valiyev"></div>
+          <div class="field"><label>Email</label><input id="email" type="email" placeholder="ali@mail.com" required></div>
+          <div class="field"><label>Parol</label><input id="password" type="password" placeholder="Kamida 6 ta belgi" required minlength="6"></div>
+          <div class="msg" id="msg"></div>
+          <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Kirish</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let mode = "login";
+    const $ = id => document.getElementById(id);
+    function setMode(m) {
+      mode = m;
+      $("tabLogin").classList.toggle("active", m === "login");
+      $("tabReg").classList.toggle("active", m === "register");
+      $("nameField").style.display = m === "register" ? "block" : "none";
+      $("submitBtn").textContent = m === "login" ? "Kirish" : "Ro'yxatdan o'tish";
+      $("msg").className = "msg";
+    }
+    $("tabLogin").onclick = () => setMode("login");
+    $("tabReg").onclick = () => setMode("register");
+    $("form").onsubmit = async e => {
+      e.preventDefault();
+      const msg = $("msg");
+      try {
+        const data = mode === "login"
+          ? await Api.login($("email").value, $("password").value)
+          : await Api.register($("name").value, $("email").value, $("password").value);
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        location.href = "index.html";
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = err.message === "Failed to fetch" ? "Server bilan aloqa yo'q. Backend ishga tushganini tekshiring." : err.message;
+      }
+    };
+  </script>
+</body>
+</html>
